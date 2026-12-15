@@ -12,4 +12,5 @@ public interface PassengerService {
     Page<PassengerResponseDTO> findAll(Pageable pageable);
     PassengerResponseDTO update(Long id, PassengerRequestDTO request);
     void delete(Long id);
+    Long findPassengerIdByEmail(String email);
 }
