@@ -24,8 +24,5 @@ public interface PaymentRepository extends JpaRepository<PaymentRepository, Long
     Optional<Payment> findByIdAndPassagerId(Long id, Long passagerId);
 
 
-    Optional<Passenger> findByUserEmail(String email);
-
-
     Optional<Payment> findByReservationIdAndStatut(Long reservationId, PaymentStatus statut);
 }
