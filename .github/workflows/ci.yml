@@ -1,0 +1,31 @@
+
+name: Spring Boot CI
+
+on:
+  push:
+    branches:
+      - main
+      - Ayoub
+      - ElHiloufi
+      - Gourita
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build and test
+        run: mvn clean verify
