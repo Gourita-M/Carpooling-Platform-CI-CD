@@ -3,7 +3,6 @@ package org.carpooling.platform.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.carpooling.platform.enums.PaymentMode;
 import org.carpooling.platform.enums.PaymentStatus;
@@ -27,7 +26,10 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Version
+    private Long version;
+
+    @Column(name = "reservation_id", nullable = false)
     private Long reservationId;
 
     @Column(nullable = false)

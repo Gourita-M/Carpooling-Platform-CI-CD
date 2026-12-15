@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.Optional;
 
 @Repository
-public interface PaymentRepository extends JpaRepository<PaymentRepository, Long> {
+public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
 
     boolean existsByReservationIdAndStatut(Long reservationId, PaymentStatus statut);
@@ -25,4 +25,5 @@ public interface PaymentRepository extends JpaRepository<PaymentRepository, Long
 
 
     Optional<Payment> findByReservationIdAndStatut(Long reservationId, PaymentStatus statut);
+
 }
