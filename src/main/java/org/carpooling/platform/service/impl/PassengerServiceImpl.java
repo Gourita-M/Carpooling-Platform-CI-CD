@@ -10,8 +10,10 @@ import org.carpooling.platform.repository.PassengerRepository;
 import org.carpooling.platform.service.PassengerService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -75,5 +77,19 @@ public class PassengerServiceImpl implements PassengerService {
             return new IllegalArgumentException("Passenger Is Not Found");
         });
         repository.delete(passenger);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Long findPassengerIdByEmail(String email) {
+
+        return repository.findByUserEmail(email)
+                .map(Passenger::getId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.FORBIDDEN,
+                                "Passenger not found"
+                        )
+                );
     }
 }
