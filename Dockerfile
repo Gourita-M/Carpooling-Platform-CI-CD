@@ -1,14 +1,18 @@
-# Java 17 runtime
+# Build the WAR
+FROM maven:3.9-eclipse-temurin-17 AS build
+
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+
+RUN mvn clean package -DskipTests
+
+# Run the WAR
 FROM eclipse-temurin:17-jre
 
-# Application directory
 WORKDIR /app
+COPY --from=build /app/target/*.war app.war
 
-# Copy the generated JAR
-COPY target/platform-0.0.1-SNAPSHOT.war app.war
-
-# Application port
 EXPOSE 8080
 
-# Run Spring Boot
 ENTRYPOINT ["java", "-jar", "app.war"]
