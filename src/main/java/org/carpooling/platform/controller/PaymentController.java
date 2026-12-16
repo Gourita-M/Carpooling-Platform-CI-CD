@@ -19,7 +19,8 @@ public class PaymentController {
 
     @PostMapping
     public ResponseEntity<PaymentResponseDTO> pay(@Valid @RequestBody PaymentRequestDTO request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(paymentService.pay(request));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(paymentService.pay(request));
     }
 
     @GetMapping("/{id}")
