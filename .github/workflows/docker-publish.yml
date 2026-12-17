@@ -17,18 +17,36 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      # 2. Login to Docker Hub
+      # 2. Check Docker secrets
+      - name: Check Docker secrets
+        run: |
+          if [ -z "$DOCKER_USER" ]; then
+            echo "Docker username is missing"
+            exit 1
+          fi
+
+          if [ -z "$DOCKER_TOKEN" ]; then
+            echo "Docker token is missing"
+            exit 1
+          fi
+
+          echo "Docker secrets are available!"
+        env:
+          DOCKER_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKER_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # 3. Login to Docker Hub
       - name: Login to Docker Hub
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # 3. Prepare Docker Buildx
+      # 4. Prepare Docker Buildx
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v4
 
-      # 4. Build and publish the image
+      # 5. Build and publish the image
       - name: Build and Push
         uses: docker/build-push-action@v7
         with:
