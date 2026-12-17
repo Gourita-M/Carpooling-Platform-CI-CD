@@ -1,0 +1,1287 @@
+{
+	"info": {
+		"_postman_id": "b1143ed7-36a3-41b9-a186-91980d12be0d",
+		"name": "CarPooling",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "58951138",
+		"_collection_link": "https://mouad-gourita-9415797.postman.co/workspace/Mouad-Gourita's-Workspace~d0f06964-88f1-4607-8658-7608b64481a9/collection/58951138-b1143ed7-36a3-41b9-a186-91980d12be0d?action=share&source=collection_link&creator=58951138"
+	},
+	"item": [
+		{
+			"name": "Driver",
+			"item": [
+				{
+					"name": "Create New Driver",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"lastName\" : \"Gouritaa\",\n   \"firstName\" : \"Mouad\",\n   \"email\" : \"mouaddaa.gourita@gmail.com\",\n   \"phone\" : \"0644343434\",\n   \"licenseNumber\" : \"AAGDGAGR1434\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/drivers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"drivers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Driver By ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"lastName\" : \"Gourita\",\n   \"firstName\" : \"Mouad\",\n   \"email\" : \"mouad.gourita@gmail.com\",\n   \"phone\" : \"0644343434\",\n   \"licenseNumber\" : \"GGAGR1434\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/drivers/7",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"drivers",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Driver Info",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"lastName\" : \"Gourita\",\n   \"firstName\" : \"Mouad\",\n   \"email\" : \"mouad.gourita@gmail.com\",\n   \"phone\" : \"0644343434\",\n   \"licenseNumber\" : \"GGAGR1434\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/drivers/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"drivers",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find ALL Pagenable",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"lastName\" : \"Gourita\",\n   \"firstName\" : \"Mouad\",\n   \"email\" : \"mouad.gourita@gmail.com\",\n   \"phone\" : \"0644343434\",\n   \"licenseNumber\" : \"GGAGR1434\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/drivers?page=0&size=10&sort=firstName,asc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"drivers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sort",
+									"value": "firstName,asc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search By Name or Email",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"lastName\" : \"Gourita\",\n   \"firstName\" : \"Mouad\",\n   \"email\" : \"mouad.gourita@gmail.com\",\n   \"phone\" : \"0644343434\",\n   \"licenseNumber\" : \"GGAGR1434\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/drivers/search?keyword=Mouad&page=0&size=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"drivers",
+								"search"
+							],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "Mouad"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a Driver",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/drivers/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"drivers",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Passenger",
+			"item": [
+				{
+					"name": "Create New Passenger",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "zzzzaa@gmail.com",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "aaaaaaaaa",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"lastName\" : \"Gourita\",\n    \"firstName\" : \"Mouad\",\n    \"email\" : \"moua.gourita@gmail.com\",\n    \"phone\" : \"343235235\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/passengers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"passengers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Passenger By ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "zzzzaa@gmail.com",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "aaaaaaaaa",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"lastName\" : \"Gourita\",\n    \"firstName\" : \"Mouad\",\n    \"email\" : \"mouad.gourita@gmail.com\",\n    \"phone\" : \"343235235\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/admin",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find All Pageable",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"lastName\" : \"Gourita\",\n    \"firstName\" : \"Mouad\",\n    \"email\" : \"mouad.gourita@gmail.com\",\n    \"phone\" : \"343235235\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/passengers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"passengers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Passenger Profile",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"lastName\" : \"Gourita\",\n    \"firstName\" : \"Mouad\",\n    \"email\" : \"mouad.gourita@gmail.com\",\n    \"phone\" : \"343235235\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/passengers/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"passengers",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Passenger",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"lastName\" : \"Gourita\",\n    \"firstName\" : \"Mouad\",\n    \"email\" : \"mouad.gourita@gmail.com\",\n    \"phone\" : \"343235235\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/passengers/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"passengers",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search For Passenger",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"lastName\" : \"Gourita\",\n    \"firstName\" : \"Mouad\",\n    \"email\" : \"mouad.gourita@gmail.com\",\n    \"phone\" : \"343235235\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/passengers/search?email=mouad.gourita&page=0&size=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"passengers",
+								"search"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "mouad.gourita"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Vehicle",
+			"item": [
+				{
+					"name": "Create Vehicle With Driver ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6enp6YWFAZ21haWwuY29tIiwiaWF0IjoxNzk2OTAyNTA0LCJleHAiOjE3OTY5MDYxMDR9.Cfj_Jd_eOGl76TMeKHLzeGF0dNF9gshKlBw9SGV4dvs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"make\" : \"Susoaao9i\",\n    \"model\" : \"FAATAA200\",\n    \"registrationNumber\" : \"AADA464643DF46\",\n    \"color\" : \"Blue\",\n    \"capacity\" : 8\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/vehicles/2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"vehicles",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find By ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"lastName\" : \"Gourita\",\n   \"firstName\" : \"Mouad\",\n   \"email\" : \"mouad.gourita@gmail.com\",\n   \"phone\" : \"0644343434\",\n   \"licenseNumber\" : \"GGAGR1434\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/vehicles/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"vehicles",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find All By Driver ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"lastName\" : \"Gourita\",\n   \"firstName\" : \"Mouad\",\n   \"email\" : \"mouad.gourita@gmail.com\",\n   \"phone\" : \"0644343434\",\n   \"licenseNumber\" : \"GGAGR1434\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/vehicles/driver/7",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"vehicles",
+								"driver",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Vehicle by ID",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"make\": \"9aWaZa9i\",\n    \"model\": \"FV200\",\n    \"registrationNumber\": \"464GG4643DF46\",\n    \"color\": \"RED\",\n    \"capacity\": 8\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/vehicles/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"vehicles",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Vehicle",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"make\": \"9aWaZa9i\",\n    \"model\": \"FV200\",\n    \"registrationNumber\": \"464GG4643DF46\",\n    \"color\": \"RED\",\n    \"capacity\": 8\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/vehicles/3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"vehicles",
+								"3"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Trip",
+			"item": [
+				{
+					"name": "Create New Trip with Driver and Vehicle ID's",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6enp6YWFAZ21haWwuY29tIiwiaWF0IjoxNzk2OTAyNTA0LCJleHAiOjE3OTY5MDYxMDR9.Cfj_Jd_eOGl76TMeKHLzeGF0dNF9gshKlBw9SGV4dvs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"driverId\": 2,\n  \"vehicleId\": 5,\n  \"seatsOffered\": 5,\n  \"stoppingPoints\": [\n    {\n      \"city\": \"Rabat\",\n      \"pointOrder\": 0,\n      \"passingTime\": \"2026-12-20T17:00:00\",\n      \"priceFromDeparture\": 0\n    },\n    {\n      \"city\": \"Casablanca\",\n      \"pointOrder\": 1,\n      \"passingTime\": \"2026-12-20T18:15:00\",\n      \"priceFromDeparture\": 40\n    },\n    {\n      \"city\": \"Settat\",\n      \"pointOrder\": 2,\n      \"passingTime\": \"2026-12-20T19:15:00\",\n      \"priceFromDeparture\": 70\n    },\n    {\n      \"city\": \"Marrakech\",\n      \"pointOrder\": 3,\n      \"passingTime\": \"2026-12-20T21:30:00\",\n      \"priceFromDeparture\": 120\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/trips",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trips/11",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips",
+								"11"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find By Drive ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trips/driver/7",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips",
+								"driver",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Trips 'Pageable'",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trips?page=0&size=10&sort=asc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sort",
+									"value": "asc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search By Driver",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trips/driver/7?page=0&size=10&sort=departureDate,asc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips",
+								"driver",
+								"7"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sort",
+									"value": "departureDate,asc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update Trip using Driver and Trip ID's",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"driverId\": 7,\n  \"vehicleId\": 2,\n  \"seatsOffered\": 3,\n  \"stoppingPoints\": [\n    {\n      \"city\": \"Safii\",\n      \"pointOrder\": 0,\n      \"passingTime\": \"2026-12-20T08:00:00\",\n      \"priceFromDeparture\": 0.00\n    },\n    {\n      \"city\": \"Essaouira\",\n      \"pointOrder\": 1,\n      \"passingTime\": \"2026-12-20T10:00:00\",\n      \"priceFromDeparture\": 50.00\n    },\n    {\n      \"city\": \"Agadir\",\n      \"pointOrder\": 2,\n      \"passingTime\": \"2026-12-20T12:30:00\",\n      \"priceFromDeparture\": 100.00\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/trips/15",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips",
+								"15"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Trip Completed",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trips/10/complete?driverId=7",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips",
+								"10",
+								"complete"
+							],
+							"query": [
+								{
+									"key": "driverId",
+									"value": "7"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Trip Canceled",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trips/10/cancel?driverId=7",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips",
+								"10",
+								"cancel"
+							],
+							"query": [
+								{
+									"key": "driverId",
+									"value": "7"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Detele Trip 'Tests Only'",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trips/11",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips",
+								"11"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Seaching",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trips/search?departureCity=Rabat&destinationCity=Marrakech&date=2026-11-24&numberOfSeats=2&maxPrice=150&size=10&page=0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trips",
+								"search"
+							],
+							"query": [
+								{
+									"key": "departureCity",
+									"value": "Rabat"
+								},
+								{
+									"key": "destinationCity",
+									"value": "Marrakech"
+								},
+								{
+									"key": "date",
+									"value": "2026-11-24"
+								},
+								{
+									"key": "numberOfSeats",
+									"value": "2"
+								},
+								{
+									"key": "maxPrice",
+									"value": "150"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Booking",
+			"item": [
+				{
+					"name": "Create New Booking",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6enp6YWFAZ21haWwuY29tIiwiaWF0IjoxNzk2OTAyNTA0LCJleHAiOjE3OTY5MDYxMDR9.Cfj_Jd_eOGl76TMeKHLzeGF0dNF9gshKlBw9SGV4dvs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"passengerId\": 5,\n  \"tripId\": 18,\n  \"pickUpPointId\": 40,\n  \"dropOffPointId\": 42,\n  \"numberOfSeats\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/bookings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bookings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find Booking By ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"passengerId\": 2,\n  \"tripId\": 13,\n  \"pickUpPointId\": 13,\n  \"dropOffPointId\": 14,\n  \"numberOfSeats\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/bookings/18",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bookings",
+								"18"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find Booking By Passenger ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"passengerId\": 2,\n  \"tripId\": 13,\n  \"pickUpPointId\": 13,\n  \"dropOffPointId\": 14,\n  \"numberOfSeats\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/bookings/passenger/2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bookings",
+								"passenger",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Booking Price",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"passengerId\": 2,\n  \"tripId\": 13,\n  \"pickUpPointId\": 13,\n  \"dropOffPointId\": 14,\n  \"numberOfSeats\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/bookings/calculate-price?pickUpPointId=13&dropOffPointId=15&numberOfSeats=2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bookings",
+								"calculate-price"
+							],
+							"query": [
+								{
+									"key": "pickUpPointId",
+									"value": "13"
+								},
+								{
+									"key": "dropOffPointId",
+									"value": "15"
+								},
+								{
+									"key": "numberOfSeats",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment",
+			"item": [
+				{
+					"name": "Pay",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6enp6YWFAZ21haWwuY29tIiwidHlwZSI6ImFjY2VzcyIsImp0aSI6IjM1MWU1ZGNhLTIwMmMtNGM3OC05MmNlLTZjN2Q2MGZlYjI0MiIsImlhdCI6MTc5NzQxNjYzMiwiZXhwIjoxNzk3NDIwMjMyfQ.KCNYmuJxf7LeGCd_wIIMVW2zuLr2MSzsqfoJqZI164Y",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reservationId\" : 1,\n  \"mode\" : \"CARD\",\n  \"numeroCarteDerniers4\" : \"1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payments",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find By Id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6enp6YWFAZ21haWwuY29tIiwidHlwZSI6ImFjY2VzcyIsImp0aSI6IjM1MWU1ZGNhLTIwMmMtNGM3OC05MmNlLTZjN2Q2MGZlYjI0MiIsImlhdCI6MTc5NzQxNjYzMiwiZXhwIjoxNzk3NDIwMjMyfQ.KCNYmuJxf7LeGCd_wIIMVW2zuLr2MSzsqfoJqZI164Y",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reservationId\" : 1,\n  \"mode\" : \"CARD\",\n  \"numeroCarteDerniers4\" : \"1234\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payments/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payments",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Payments",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6enp6YWFAZ21haWwuY29tIiwidHlwZSI6ImFjY2VzcyIsImp0aSI6IjM1MWU1ZGNhLTIwMmMtNGM3OC05MmNlLTZjN2Q2MGZlYjI0MiIsImlhdCI6MTc5NzQxNjYzMiwiZXhwIjoxNzk3NDIwMjMyfQ.KCNYmuJxf7LeGCd_wIIMVW2zuLr2MSzsqfoJqZI164Y",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reservationId\" : 1,\n  \"mode\" : \"CARD\",\n  \"numeroCarteDerniers4\" : \"1234\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payments",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refund",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6enp6YWFAZ21haWwuY29tIiwidHlwZSI6ImFjY2VzcyIsImp0aSI6IjM1MWU1ZGNhLTIwMmMtNGM3OC05MmNlLTZjN2Q2MGZlYjI0MiIsImlhdCI6MTc5NzQxNjYzMiwiZXhwIjoxNzk3NDIwMjMyfQ.KCNYmuJxf7LeGCd_wIIMVW2zuLr2MSzsqfoJqZI164Y",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reservationId\" : 1,\n  \"mode\" : \"CARD\",\n  \"numeroCarteDerniers4\" : \"1234\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payments/1/refund",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payments",
+								"1",
+								"refund"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth Register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lastName\" : \"ohoh\",\n    \"firstName\" : \"egiezrjg\",\n    \"phone\" : \"05355345435\",\n    \"email\" : \"zzzzaa@gmail.com\",\n    \"password\" : \"aaaaaaaaa\",\n    \"role\" : \"PASSENGER\",\n    \"licenseNumber\" : \"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"zzzzaa@gmail.com\",\n  \"password\": \"aaaaaaaaa\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
